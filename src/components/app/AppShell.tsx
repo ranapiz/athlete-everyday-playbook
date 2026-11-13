@@ -73,10 +73,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 to={item.to}
                 className="group relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground"
-                activeProps={{ className: "text-foreground", "data-active": "true" } as never}
+                activeProps={{ className: "text-foreground" }}
               >
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-gradient-brand opacity-0 group-data-[active=true]:opacity-100" />
-                <item.icon className="size-6 group-data-[active=true]:text-primary" />
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-gradient-brand opacity-0 group-data-[status=active]:opacity-100" />
+                <item.icon className="size-6 group-data-[status=active]:text-primary" />
                 {item.label}
               </Link>
             </li>

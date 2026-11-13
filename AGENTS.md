@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Signed-in pages live under `src/routes/_authenticated/` (client-only gate + `AppShell` with mobile bottom nav); `/` only redirects. Why: session lives in browser storage, so SSR can't gate.
+- Browser reads/writes go through the generated client with RLS; every user table carries `user_id` and owner-only policies, and child rows (exercise_sessions, exercise_sets, template exercises) also verify parent ownership on insert. Why: single source of access control.
+- `exercises` with `user_id IS NULL` are the shared library (readable by all signed-in users); user exercises set `user_id`. Why: future multi-user commercialisation.
+- Set loads: `external_load_kg` (added), `assistance_kg` (band/machine), `bodyweight_kg`; `system_load_kg` is a generated column. Never conflate external and system load.
+- Training math (readiness, e1RM, PR detection, week helpers) lives in `src/lib/training.ts` with tests in `training.test.ts`; query definitions live in `src/lib/queries.ts`.
+- `ai_insights` is written only by server code from real stored data; the browser can read/dismiss but not insert.
+- Installable via manifest only (`public/manifest.webmanifest`); no service worker until offline is explicitly requested.

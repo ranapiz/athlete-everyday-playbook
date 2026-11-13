@@ -19,9 +19,9 @@ export async function requireUserId() {
   return id;
 }
 
-function check<T>(res: { data: T; error: { message: string } | null }): T {
+function check<T>(res: { data: T | null; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
-  return res.data;
+  return res.data as T;
 }
 
 export const profileQuery = () =>
@@ -29,7 +29,9 @@ export const profileQuery = () =>
     queryKey: ["profile"],
     queryFn: async () => {
       const id = await requireUserId();
-      return check(await supabase.from("profiles").select("*").eq("id", id).maybeSingle());
+      const res = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
+      if (res.error) throw new Error(res.error.message);
+      return res.data;
     },
   });
 

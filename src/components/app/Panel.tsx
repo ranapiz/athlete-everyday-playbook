@@ -77,8 +77,8 @@ export function Stat({
 }: {
   label: string;
   value: ReactNode;
-  unit?: string;
-  hint?: ReactNode;
+  unit?: string | undefined;
+  hint?: ReactNode | undefined;
 }) {
   return (
     <div>

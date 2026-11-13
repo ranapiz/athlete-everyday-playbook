@@ -1,8 +1,10 @@
 # AthleteOS roadmap
 
-- [ ] Enable Lovable Cloud, sign-in, scalable training database
-- [ ] Dark premium design system + mobile bottom navigation (6 sections)
-- [ ] Dashboard with real data and empty states
-- [ ] Section shells: Workouts, History, Analytics, AI Coach, Profile
-- [ ] Installable on iPhone (Add to Home Screen)
-- [ ] Later: workout logging, rest timer, charts, AI coach on real data
+- [x] Enable Lovable Cloud, sign-in, scalable training database
+- [x] Dark premium design system + mobile bottom navigation
+- [x] Dashboard with real data and empty states (readiness check-in, week, bodyweight, PRs, insights)
+- [x] Section shells: Workouts (exercise library), History, Analytics (bodyweight + frequency charts), AI Coach, Profile (editable + measurements)
+- [x] Installable on iPhone (Add to Home Screen)
+- [ ] Next: workout builder, live set logging (edit/delete sets, previous performance), rest timer
+- [ ] Next: exercise-specific progression + volume charts
+- [ ] Next: AI coach chat + weekly analysis grounded in stored data
