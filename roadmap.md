@@ -8,3 +8,5 @@
 - [ ] Next: workout builder, live set logging (edit/delete sets, previous performance), rest timer
 - [ ] Next: exercise-specific progression + volume charts
 - [ ] Next: AI coach chat + weekly analysis grounded in stored data
+- [x] MVP brief follow-up: dashboard "create first workout" button
+- [ ] Offline support: blocked — no verified service-worker setup for this server-rendered stack yet

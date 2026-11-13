@@ -180,7 +180,16 @@ function Dashboard() {
             <ChevronRight className="size-5 text-muted-foreground" />
           </Link>
         ) : (
-          <EmptyState compact title="No workout planned" icon={<Dumbbell />}>
+          <EmptyState
+            compact
+            title="No workout planned"
+            icon={<Dumbbell />}
+            action={
+              <Button asChild variant="hero" size="xl">
+                <Link to="/workouts">Create your first workout</Link>
+              </Button>
+            }
+          >
             Create your first workout to see it here.
           </EmptyState>
         )}
