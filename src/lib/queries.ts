@@ -170,3 +170,120 @@ export const dashboardQuery = () =>
       };
     },
   });
+
+// ---------- Workout builder + live logging ----------
+export type TemplateExercise = Tables<"workout_template_exercises">;
+export type ExerciseSet = Tables<"exercise_sets">;
+export type SessionExercise = Tables<"exercise_sessions"> & {
+  exercise: Exercise;
+  sets: ExerciseSet[];
+};
+export type SessionDetail = WorkoutSession & {
+  exercises: SessionExercise[];
+  /** Targets from the template, keyed by exercise id (empty if no template). */
+  targets: Record<string, TemplateExercise>;
+};
+
+export const templateDetailQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["template", id],
+    queryFn: async () => {
+      const [t, ex] = await Promise.all([
+        supabase.from("workout_templates").select("*").eq("id", id).maybeSingle(),
+        supabase
+          .from("workout_template_exercises")
+          .select("*")
+          .eq("template_id", id)
+          .order("position"),
+      ]);
+      const template = check(t);
+      if (!template) return null;
+      return { template, exercises: check(ex) };
+    },
+  });
+
+export const activeSessionQuery = () =>
+  queryOptions({
+    queryKey: ["active-session"],
+    queryFn: async () => {
+      const rows = check(
+        await supabase
+          .from("workout_sessions")
+          .select("id, name, started_at")
+          .is("ended_at", null)
+          .order("started_at", { ascending: false })
+          .limit(1),
+      );
+      return rows[0] ?? null;
+    },
+  });
+
+export const sessionDetailQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["session", id],
+    queryFn: async (): Promise<SessionDetail | null> => {
+      const sRes = await supabase.from("workout_sessions").select("*").eq("id", id).maybeSingle();
+      if (sRes.error) throw new Error(sRes.error.message);
+      const session = sRes.data;
+      if (!session) return null;
+      const [exRes, tplRes] = await Promise.all([
+        supabase
+          .from("exercise_sessions")
+          .select("*, exercise:exercises(*), sets:exercise_sets(*)")
+          .eq("workout_session_id", id)
+          .order("position"),
+        session.template_id
+          ? supabase
+              .from("workout_template_exercises")
+              .select("*")
+              .eq("template_id", session.template_id)
+          : Promise.resolve({ data: [] as TemplateExercise[], error: null }),
+      ]);
+      const exercises = (check(exRes) as unknown as SessionExercise[])
+        .filter((e) => e.exercise)
+        .map((e) => ({ ...e, sets: [...e.sets].sort((a, b) => a.set_number - b.set_number) }));
+      const targets: Record<string, TemplateExercise> = {};
+      for (const t of check(tplRes)) targets[t.exercise_id] ??= t;
+      return { ...session, exercises, targets };
+    },
+  });
+
+export type PreviousPerformance = { exercise_id: string; started_at: string; sets: ExerciseSet[] };
+
+/** Most recent finished session (other than `sessionId`) for each exercise. */
+export const previousPerformanceQuery = (sessionId: string, exerciseIds: string[]) =>
+  queryOptions({
+    queryKey: ["previous-performance", sessionId, [...exerciseIds].sort()],
+    queryFn: async (): Promise<Record<string, PreviousPerformance>> => {
+      if (!exerciseIds.length) return {};
+      const rows = check(
+        await supabase
+          .from("exercise_sessions")
+          .select(
+            "exercise_id, workout_sessions!inner(started_at, ended_at), sets:exercise_sets(*)",
+          )
+          .in("exercise_id", exerciseIds)
+          .neq("workout_session_id", sessionId)
+          .not("workout_sessions.ended_at", "is", null)
+          .order("created_at", { ascending: false })
+          .limit(300),
+      ) as unknown as Array<{
+        exercise_id: string;
+        workout_sessions: { started_at: string };
+        sets: ExerciseSet[];
+      }>;
+      const out: Record<string, PreviousPerformance> = {};
+      for (const r of rows) {
+        if (!r.sets.length) continue;
+        const cur = out[r.exercise_id];
+        if (!cur || r.workout_sessions.started_at > cur.started_at) {
+          out[r.exercise_id] = {
+            exercise_id: r.exercise_id,
+            started_at: r.workout_sessions.started_at,
+            sets: [...r.sets].sort((a, b) => a.set_number - b.set_number),
+          };
+        }
+      }
+      return out;
+    },
+  });

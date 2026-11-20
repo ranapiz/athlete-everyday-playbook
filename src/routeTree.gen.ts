@@ -19,6 +19,10 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedWorkoutsRouteImport } from './routes/_authenticated/workouts'
+import { Route as AuthenticatedHistorySessionIdRouteImport } from './routes/_authenticated/history_.$sessionId'
+import { Route as AuthenticatedSessionSessionIdRouteImport } from './routes/_authenticated/session.$sessionId'
+import { Route as AuthenticatedWorkoutsTemplateIdRouteImport } from './routes/_authenticated/workouts_.$templateId'
+import { Route as AuthenticatedWorkoutsNewRouteImport } from './routes/_authenticated/workouts_.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +73,30 @@ const AuthenticatedWorkoutsRoute = AuthenticatedWorkoutsRouteImport.update({
   path: '/workouts',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHistorySessionIdRoute =
+  AuthenticatedHistorySessionIdRouteImport.update({
+    id: '/history_/$sessionId',
+    path: '/history/$sessionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSessionSessionIdRoute =
+  AuthenticatedSessionSessionIdRouteImport.update({
+    id: '/session/$sessionId',
+    path: '/session/$sessionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedWorkoutsTemplateIdRoute =
+  AuthenticatedWorkoutsTemplateIdRouteImport.update({
+    id: '/workouts_/$templateId',
+    path: '/workouts/$templateId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedWorkoutsNewRoute =
+  AuthenticatedWorkoutsNewRouteImport.update({
+    id: '/workouts_/new',
+    path: '/workouts/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +108,10 @@ export interface FileRoutesByFullPath {
   '/history': typeof AuthenticatedHistoryRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/workouts': typeof AuthenticatedWorkoutsRoute
+  '/history/$sessionId': typeof AuthenticatedHistorySessionIdRoute
+  '/session/$sessionId': typeof AuthenticatedSessionSessionIdRoute
+  '/workouts/$templateId': typeof AuthenticatedWorkoutsTemplateIdRoute
+  '/workouts/new': typeof AuthenticatedWorkoutsNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +123,10 @@ export interface FileRoutesByTo {
   '/history': typeof AuthenticatedHistoryRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/workouts': typeof AuthenticatedWorkoutsRoute
+  '/history/$sessionId': typeof AuthenticatedHistorySessionIdRoute
+  '/session/$sessionId': typeof AuthenticatedSessionSessionIdRoute
+  '/workouts/$templateId': typeof AuthenticatedWorkoutsTemplateIdRoute
+  '/workouts/new': typeof AuthenticatedWorkoutsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,6 +140,10 @@ export interface FileRoutesById {
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/workouts': typeof AuthenticatedWorkoutsRoute
+  '/_authenticated/history_/$sessionId': typeof AuthenticatedHistorySessionIdRoute
+  '/_authenticated/session/$sessionId': typeof AuthenticatedSessionSessionIdRoute
+  '/_authenticated/workouts_/$templateId': typeof AuthenticatedWorkoutsTemplateIdRoute
+  '/_authenticated/workouts_/new': typeof AuthenticatedWorkoutsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,6 +157,10 @@ export interface FileRouteTypes {
     | '/history'
     | '/profile'
     | '/workouts'
+    | '/history/$sessionId'
+    | '/session/$sessionId'
+    | '/workouts/$templateId'
+    | '/workouts/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,6 +172,10 @@ export interface FileRouteTypes {
     | '/history'
     | '/profile'
     | '/workouts'
+    | '/history/$sessionId'
+    | '/session/$sessionId'
+    | '/workouts/$templateId'
+    | '/workouts/new'
   id:
     | '__root__'
     | '/'
@@ -140,6 +188,10 @@ export interface FileRouteTypes {
     | '/_authenticated/history'
     | '/_authenticated/profile'
     | '/_authenticated/workouts'
+    | '/_authenticated/history_/$sessionId'
+    | '/_authenticated/session/$sessionId'
+    | '/_authenticated/workouts_/$templateId'
+    | '/_authenticated/workouts_/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -221,6 +273,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkoutsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/history_/$sessionId': {
+      id: '/_authenticated/history_/$sessionId'
+      path: '/history/$sessionId'
+      fullPath: '/history/$sessionId'
+      preLoaderRoute: typeof AuthenticatedHistorySessionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/session/$sessionId': {
+      id: '/_authenticated/session/$sessionId'
+      path: '/session/$sessionId'
+      fullPath: '/session/$sessionId'
+      preLoaderRoute: typeof AuthenticatedSessionSessionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/workouts_/$templateId': {
+      id: '/_authenticated/workouts_/$templateId'
+      path: '/workouts/$templateId'
+      fullPath: '/workouts/$templateId'
+      preLoaderRoute: typeof AuthenticatedWorkoutsTemplateIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/workouts_/new': {
+      id: '/_authenticated/workouts_/new'
+      path: '/workouts/new'
+      fullPath: '/workouts/new'
+      preLoaderRoute: typeof AuthenticatedWorkoutsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -231,6 +311,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedWorkoutsRoute: typeof AuthenticatedWorkoutsRoute
+  AuthenticatedHistorySessionIdRoute: typeof AuthenticatedHistorySessionIdRoute
+  AuthenticatedSessionSessionIdRoute: typeof AuthenticatedSessionSessionIdRoute
+  AuthenticatedWorkoutsTemplateIdRoute: typeof AuthenticatedWorkoutsTemplateIdRoute
+  AuthenticatedWorkoutsNewRoute: typeof AuthenticatedWorkoutsNewRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -240,6 +324,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedWorkoutsRoute: AuthenticatedWorkoutsRoute,
+  AuthenticatedHistorySessionIdRoute: AuthenticatedHistorySessionIdRoute,
+  AuthenticatedSessionSessionIdRoute: AuthenticatedSessionSessionIdRoute,
+  AuthenticatedWorkoutsTemplateIdRoute: AuthenticatedWorkoutsTemplateIdRoute,
+  AuthenticatedWorkoutsNewRoute: AuthenticatedWorkoutsNewRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

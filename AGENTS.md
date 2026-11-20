@@ -38,3 +38,4 @@ use the editor.
 - Training math (readiness, e1RM, PR detection, week helpers) lives in `src/lib/training.ts` with tests in `training.test.ts`; query definitions live in `src/lib/queries.ts`.
 - `ai_insights` is written only by server code from real stored data; the browser can read/dismiss but not insert.
 - Installable via manifest only (`public/manifest.webmanifest`); no service worker until offline is explicitly requested.
+- Workout writes go through `src/lib/workout-api.ts`; set validation, payload building, numbering and rest-timer math live in `src/lib/workout.ts` (tested). Updates never touch `user_id`/parent ids; template exercise lists are replaced insert-first-then-delete. Why: no silent data loss on partial failure.
