@@ -24,10 +24,11 @@ export type Database = {
           model: string | null
           period_end: string | null
           period_start: string | null
-          source_summary: Json
+          source_summary: NonNullable<Json>
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -37,7 +38,7 @@ export type Database = {
           model?: string | null
           period_end?: string | null
           period_start?: string | null
-          source_summary?: Json
+          source_summary?: NonNullable<Json>
           title: string
           user_id: string
         }
@@ -50,7 +51,7 @@ export type Database = {
           model?: string | null
           period_end?: string | null
           period_start?: string | null
-          source_summary?: Json
+          source_summary?: NonNullable<Json>
           title?: string
           user_id?: string
         }
@@ -70,6 +71,7 @@ export type Database = {
           user_id: string
           waist_cm: number | null
         }
+        ComputedFields: never
         Insert: {
           arm_cm?: number | null
           body_fat_pct?: number | null
@@ -108,6 +110,7 @@ export type Database = {
           user_id: string
           workout_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
@@ -167,6 +170,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assistance_kg?: number | null
           bodyweight_kg?: number | null
@@ -185,7 +189,7 @@ export type Database = {
           rir?: number | null
           rpe?: number | null
           set_number?: number
-          system_load_kg?: number | null
+          system_load_kg?: never
           technique_quality?: number | null
           updated_at?: string
           user_id: string
@@ -208,7 +212,7 @@ export type Database = {
           rir?: number | null
           rpe?: number | null
           set_number?: number
-          system_load_kg?: number | null
+          system_load_kg?: never
           technique_quality?: number | null
           updated_at?: string
           user_id?: string
@@ -239,6 +243,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -288,6 +293,7 @@ export type Database = {
           unit_system: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           birth_year?: number | null
           created_at?: string
@@ -338,6 +344,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           checkin_date?: string
           created_at?: string
@@ -384,6 +391,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bodyweight_kg?: number | null
           created_at?: string
@@ -434,6 +442,7 @@ export type Database = {
           template_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
@@ -488,6 +497,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
