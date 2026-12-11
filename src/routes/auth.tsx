@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { pageHead } from "@/lib/seo";
+import { friendlyAuthError, signUpOutcome } from "@/lib/auth-errors";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -46,8 +47,13 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin, data: { display_name: name || undefined } },
         });
         if (error) throw error;
-        if (data.session) navigate({ to: "/dashboard" });
-        else setSentTo(email);
+        const outcome = signUpOutcome(data);
+        if (outcome === "signed_in") navigate({ to: "/dashboard" });
+        else if (outcome === "check_email") setSentTo(email);
+        else {
+          toast.error("An account with this email already exists. Sign in, use Google/Lovable if you joined that way, or reset your password.");
+          setMode("signin");
+        }
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -56,16 +62,22 @@ function AuthPage() {
         setSentTo(email);
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(friendlyAuthError(err, mode));
     } finally {
       setBusy(false);
     }
   }
 
   async function oauth(provider: "google" | "lovable") {
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
+    let result: Awaited<ReturnType<typeof lovable.auth.signInWithOAuth>>;
+    try {
+      result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
+    } catch (err) {
+      toast.error(friendlyAuthError(err, "signin"));
+      return;
+    }
     if (result.error) {
-      toast.error(result.error.message);
+      toast.error(friendlyAuthError(result.error, "signin"));
       return;
     }
     if (result.redirected) return;

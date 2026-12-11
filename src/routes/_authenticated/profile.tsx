@@ -38,6 +38,7 @@ function numOrNull(v: string) {
 function ProfilePage() {
   const { data: profile } = useSuspenseQuery(profileQuery());
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   return (
     <div className="flex flex-col gap-4">
@@ -48,8 +49,10 @@ function ProfilePage() {
         variant="surface"
         size="xl"
         onClick={async () => {
+          await qc.cancelQueries();
+          qc.clear();
           await supabase.auth.signOut();
-          navigate({ to: "/auth" });
+          navigate({ to: "/auth", replace: true });
         }}
       >
         <LogOut /> Sign out
